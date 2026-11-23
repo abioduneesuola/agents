@@ -16,7 +16,7 @@ What it does:
   7. Puts the ORIGINAL notebook back (no run) and verifies it is identical to what it was.
 Secrets are read from the environment and never printed.
 """
-import os, sys, re, json, time, shutil, difflib
+import os, sys, re, json, time, shutil, difflib, signal
 
 OUT = os.path.abspath("step2b_out")
 shutil.rmtree(OUT, ignore_errors=True)
@@ -26,6 +26,8 @@ KAGGLE_USER = "abioduneesuola"
 REF = f"{KAGGLE_USER}/robust"
 POLL_SECONDS = 45
 MAX_WAIT_MINUTES = 100          # the workflow must allow longer than this (timeout-minutes: 150)
+QUEUE_MAX_MINUTES = 20          # if Kaggle still has not given us a GPU after this long, stop waiting (the test run can only be cancelled on the Kaggle website)
+HEARTBEAT_MINUTES = 5
 NO_STATUS_GRACE_MINUTES = 5     # right after a push, Kaggle may answer "not found" for a short while
 TERMINAL = {"COMPLETE", "ERROR", "CANCEL_ACKNOWLEDGED"}
 ACTIVE = {"QUEUED", "RUNNING", "NEW_SCRIPT", "CANCEL_REQUESTED"}
@@ -54,8 +56,13 @@ os.environ["KAGGLE_USERNAME"] = KAGGLE_USER
 class Stop(Exception):
     pass
 
+INTERRUPTED = False
+def _on_sigterm(signum, frame):
+    raise KeyboardInterrupt()
+signal.signal(signal.SIGTERM, _on_sigterm)      # a cancelled GitHub run sends SIGINT / SIGTERM: we still want to put the original notebook back
+
 def pause(s=2.0):
-    time.sleep(s)
+    time.sleep(0 if INTERRUPTED else s)
 
 def status_of(api):
     """Returns (STATUS_NAME or None, failure_message or None, error text or None)."""
@@ -159,23 +166,34 @@ try:
     # ── wait ─────────────────────────────────────────────────────
     last, final, final_msg, seen = None, None, None, []
     deadline = t_start + MAX_WAIT_MINUTES * 60
+    next_beat = t_start + HEARTBEAT_MINUTES * 60
+    queue_gave_up = False
     while time.time() < deadline:
         st, msg, e = status_of(api)
+        now = time.time()
         if st is None:
-            if time.time() - t_start > NO_STATUS_GRACE_MINUTES * 60:
+            if now - t_start > NO_STATUS_GRACE_MINUTES * 60:
                 record("status check", "FAIL", e)
                 break
         elif st != last:
-            print(f"    [{(time.time() - t_start) / 60:5.1f} min] status: {st}" + (f" ({msg})" if msg else ""), flush=True)
+            print(f"    [{(now - t_start) / 60:5.1f} min] status: {st}" + (f" ({msg})" if msg else ""), flush=True)
             last = st
-            seen.append((round((time.time() - t_start) / 60, 1), st))
+            seen.append((round((now - t_start) / 60, 1), st))
         if st in TERMINAL:
             final, final_msg = st, msg
             break
+        if st == "QUEUED" and now - t_start > QUEUE_MAX_MINUTES * 60:
+            queue_gave_up = True
+            break
+        if now >= next_beat:
+            print(f"    [{(now - t_start) / 60:5.1f} min] still {st}", flush=True)
+            next_beat = now + HEARTBEAT_MINUTES * 60
         time.sleep(POLL_SECONDS)
     minutes = round((time.time() - t_start) / 60, 1)
     record("status timeline (minutes, status)", "INFO", seen)
-    record("run finished", "PASS" if final else "FAIL", f"{final} after {minutes} min" if final else f"no final status within {MAX_WAIT_MINUTES} min (last: {last})")
+    if queue_gave_up:
+        record("Kaggle gave us a GPU", "FAIL", f"still QUEUED after {QUEUE_MAX_MINUTES} min. The queued test run can only be cancelled on the Kaggle website (View Active Events -> stop).")
+    record("run finished", "PASS" if final else "FAIL", f"{final} after {minutes} min" if final else f"no final status (last: {last})")
     record("run status is COMPLETE", "PASS" if final == "COMPLETE" else "FAIL", {"status": final, "failure_message": final_msg})
 
     # ── log ──────────────────────────────────────────────────────
@@ -226,13 +244,14 @@ try:
 except Stop:
     pass
 except BaseException as ex:
-    record("unexpected error", "FAIL", f"{type(ex).__name__}: {str(ex)[:400]}")
+    INTERRUPTED = isinstance(ex, KeyboardInterrupt)
+    record("interrupted" if INTERRUPTED else "unexpected error", "FAIL", f"{type(ex).__name__}: {str(ex)[:400]}")
 finally:
     # ── put the ORIGINAL back ────────────────────────────────────
     try:
         if pushed_edited:
             pause(); api.kernels_push(f"{OUT}/original", no_run=True)
-            time.sleep(10)
+            time.sleep(0 if INTERRUPTED else 10)
             meta2, nb2 = pulled(api, f"{OUT}/restored")
             a = [src(c) for c in nb["cells"] if c.get("cell_type") == "code"]
             b = [src(c) for c in nb2["cells"] if c.get("cell_type") == "code"]
