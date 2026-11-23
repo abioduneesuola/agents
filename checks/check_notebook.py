@@ -56,6 +56,14 @@ except BaseException as e:
     finish()
 
 cells = ["".join(c.get("source", [])) for c in nb.get("cells", []) if c.get("cell_type") == "code"]
+# Cells may start with a label comment such as "#Cell 3". Remove exactly that one line before checking, and say so.
+labels = []
+for i, c in enumerate(cells):
+    first, _, rest = c.partition("\n")
+    if re.fullmatch(r"#\s*Cell\s*\d+\s*", first):
+        labels.append(first.strip())
+        cells[i] = rest
+record("label comment lines removed before checking", "INFO", labels)
 for i, c in enumerate(cells, 1):
     open(f"{OUT}/cell_{i:02d}.txt", "w", encoding="utf-8").write(c)
 record("code cell count", "PASS" if len(cells) == 4 else "FAIL", f"{len(cells)} code cells (expected 4)")
