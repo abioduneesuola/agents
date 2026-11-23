@@ -77,9 +77,17 @@ if len(cells) == 4:
     record("cell 2 is the nemo install", "PASS" if "nemo_toolkit" in c2 and "pip install" in c2 else "FAIL", c2.strip()[:120])
     record("cell 3 is torchao==0.17.0", "PASS" if "torchao==0.17.0" in c3 else "FAIL", c3.strip()[:120])
     record("nemo is installed before torchao", "PASS" if "nemo_toolkit" in c2 and "torchao" in c3 else "FAIL", "cell 2 then cell 3")
-    if re.search(r"bitsandbytes>=", c1):
-        record("cell 1 unquoted '>='", "INFO",
-               "In a shell, bitsandbytes>=0.46.1 without quotes is read as a redirect: it installs the LATEST bitsandbytes and creates a file named '=0.46.1'. Harmless if the latest version is fine; to be checked in the smoke test.")
+    # In an automated run the notebook is executed as plain notebook code: a bare "pip install ..." is a SyntaxError there.
+    # (In the editor it only works through IPython's "automagic".) It must be "%pip install ..." or "!pip install ...".
+    bare = []
+    for n, c in enumerate((c1, c2, c3), 1):
+        for line in c.splitlines():
+            if re.match(r"\s*pip\s", line):
+                bare.append(f"cell {n}: {line.strip()[:80]}")
+    record("install cells use %pip / !pip (no bare 'pip install')", "PASS" if not bare else "FAIL", bare or "ok")
+    unquoted = re.search(r"bitsandbytes\s*>=", c1) and not re.search(r"""[\"']bitsandbytes\s*>=[^\"']*[\"']""", c1)
+    record("cell 1 version spec is quoted", "FAIL" if unquoted else "PASS",
+           "bitsandbytes>=... without quotes: the shell reads '>' as a redirect (installs the latest version and creates a file named '=0.46.1'). Use \"bitsandbytes>=0.46.1\" in quotes." if unquoted else "ok")
 
     vals = {}
     patterns = {"SHARD_NUMBER": r"\d+", "SMOKE_TEST": r"True|False", "OVERWRITE": r"True|False"}
