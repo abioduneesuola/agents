@@ -193,11 +193,14 @@ try:
         print("----- last 25 lines of the log -----")
         print("\n".join(text.splitlines()[-25:]))
         print("------------------------------------")
+        reached = bool(re.search(r"=== Shard 2/65 \(SMOKE TEST\) ===", text))   # printed only AFTER the script has obtained the key
         if "KAGGLE_KEY is not set" in text:
             record("KAGGLE_KEY available inside the Kaggle run", "FAIL",
                    "the script says KAGGLE_KEY is not set: the secret is not attached to API-started runs")
+        elif reached:
+            record("KAGGLE_KEY available inside the Kaggle run", "PASS", "the script got past its key lookup (its header was printed)")
         else:
-            record("KAGGLE_KEY available inside the Kaggle run", "PASS", "no 'KAGGLE_KEY is not set' error in the log")
+            record("KAGGLE_KEY available inside the Kaggle run", "INFO", "NOT TESTED: the run stopped before the training script started")
         wanted = [
             ("smoke-test header", r"=== Shard 2/65 \(SMOKE TEST\) ==="),
             ("clip counts printed", r"Train clips: \d+ \| validation clips: 120 \| steps this run: 20 "),
