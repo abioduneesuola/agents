@@ -13,7 +13,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install the Kaggle library (pinned)
-        run: pip install "kaggle==2.2.5"
+        run: pip install "kaggle==2.2.5" "six"
       - name: Run step 1 checks
         env:
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
