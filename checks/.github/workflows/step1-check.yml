@@ -1,0 +1,30 @@
+name: step1-check (read-only)
+
+on:
+  workflow_dispatch:   # run only when you press "Run workflow"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install the Kaggle library (pinned)
+        run: pip install "kaggle==2.2.5"
+      - name: Run step 1 checks
+        env:
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          COHERE_API_KEY: ${{ secrets.COHERE_API_KEY }}
+        run: python checks/step1_check.py
+      - name: Save the evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: step1-evidence
+          path: |
+            step1_report.json
+            step1_out/
