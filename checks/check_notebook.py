@@ -6,7 +6,7 @@ Pulls the SAVED version of the notebook from Kaggle and verifies, line by line:
   - nemo is installed BEFORE torchao (otherwise nemo downgrades torchao and training fails)
   - the training script cell has exactly one SHARD_NUMBER line, one SMOKE_TEST line, one OVERWRITE line
   - SMOKE_TEST = False and OVERWRITE = False
-  - the script is identical (apart from the SHARD_NUMBER value) to the script you pasted in this project
+  - the script is identical (apart from the SHARD_NUMBER value) to version 2 of the training script (notebook/train_shard.py)
 Secrets are read from the environment and never printed.
 """
 import os, sys, re, json, time, hashlib
@@ -16,8 +16,8 @@ os.makedirs(OUT, exist_ok=True)
 KAGGLE_USER = "abioduneesuola"
 NOTEBOOK = f"{KAGGLE_USER}/robust"
 # sha256 of the pasted training script after normalising: the SHARD_NUMBER value replaced by N, trailing spaces and blank end lines removed
-EXPECTED_SCRIPT_SHA256 = "7fa6483406e237a7f7fcb5671548c8a1bc36c908273312ef96cf5ef4866902a2"
-EXPECTED_SCRIPT_LINES = 426
+EXPECTED_SCRIPT_SHA256 = "1b225eb2094d75a21dc9232217927a4064e1cbc116ecd49fc12daf888df2db8f"
+EXPECTED_SCRIPT_LINES = 453
 
 report = {"checks": []}
 def record(name, status, detail):
@@ -90,7 +90,7 @@ if len(cells) == 4:
            "bitsandbytes>=... without quotes: the shell reads '>' as a redirect (installs the latest version and creates a file named '=0.46.1'). Use \"bitsandbytes>=0.46.1\" in quotes." if unquoted else "ok")
 
     vals = {}
-    patterns = {"SHARD_NUMBER": r"\d+", "SMOKE_TEST": r"True|False", "OVERWRITE": r"True|False"}
+    patterns = {"SHARD_NUMBER": r"\d+", "SMOKE_TEST": r"True|False", "OVERWRITE": r"True|False", "STOP_AFTER_DATA": r"True|False"}
     for var, pat in patterns.items():
         # a real assignment: starts at column 0, "VAR = value", optional comment. (The docstring sentence "SMOKE_TEST = True runs 20 steps" does not match.)
         hits = re.findall(rf"^{var} = ({pat})[ \t]*(?:#.*)?$", c4, re.M)
@@ -98,6 +98,7 @@ if len(cells) == 4:
         record(f"cell 4 has exactly one '{var} = ...' line", "PASS" if len(hits) == 1 else "FAIL", hits)
     record("SMOKE_TEST is False", "PASS" if vals["SMOKE_TEST"] == ["False"] else "FAIL", vals["SMOKE_TEST"])
     record("OVERWRITE is False", "PASS" if vals["OVERWRITE"] == ["False"] else "FAIL", vals["OVERWRITE"])
+    record("STOP_AFTER_DATA is False", "PASS" if vals["STOP_AFTER_DATA"] == ["False"] else "FAIL", vals["STOP_AFTER_DATA"])
     record("SHARD_NUMBER value in the saved notebook", "INFO", vals["SHARD_NUMBER"])
 
     norm = re.sub(r"^SHARD_NUMBER\s*=\s*\d+", "SHARD_NUMBER = N", c4, flags=re.M)
