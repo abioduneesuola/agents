@@ -1,5 +1,5 @@
 """
-STEP 2b (collect): READ-ONLY. Looks at the latest run of abioduneesuola/robust and, if it has finished, checks its log
+STEP 2b (collect): READ-ONLY. Looks at one run of abioduneesuola/robust (by version number, default 11) and, if it has finished, checks its log
 against everything the smoke test must show. Starts nothing, saves nothing, changes nothing.
 
 Use it when a smoke-test run was left waiting in Kaggle's queue: run this later to see what happened.
@@ -14,6 +14,10 @@ shutil.rmtree(OUT, ignore_errors=True)
 os.makedirs(f"{OUT}/output")
 KAGGLE_USER = "abioduneesuola"
 REF = f"{KAGGLE_USER}/robust"
+# Which saved version's run to look at. Kaggle's "latest" answer follows the newest SAVED version (even a quick save that never runs),
+# so a run is always looked up by its own version number. Default 11 = the smoke-test run that was left in the queue.
+VERSION = int(sys.argv[1]) if len(sys.argv) > 1 else 11
+RUN_REF = f"{REF}/{VERSION}"
 ACTIVE = {"QUEUED", "RUNNING", "NEW_SCRIPT", "CANCEL_REQUESTED"}
 TERMINAL = {"COMPLETE", "ERROR", "CANCEL_ACKNOWLEDGED"}
 
@@ -58,10 +62,10 @@ try:
     if user != KAGGLE_USER:
         finish()
 
-    r = api.kernels_status(REF)
+    r = api.kernels_status(RUN_REF)
     st = str(getattr(r, "status", r)).split(".")[-1].upper()
     msg = getattr(r, "failure_message", None) or None
-    record("latest run status", "INFO", {"status": st, "failure_message": msg})
+    record(f"status of the run of version {VERSION}", "INFO", {"status": st, "failure_message": msg})
     if st in ACTIVE:
         record("run not finished yet", "INFO", f"status is {st}: nothing to collect yet. Run this check again later.")
         finish()
@@ -69,7 +73,7 @@ try:
     record("run status is COMPLETE", "PASS" if st == "COMPLETE" else "FAIL", {"status": st, "failure_message": msg})
 
     time.sleep(2)
-    api.kernels_output(REF, path=f"{OUT}/output", file_pattern=r"^__no_files_wanted__$", force=True, quiet=True)
+    api.kernels_output(RUN_REF, path=f"{OUT}/output", file_pattern=r"^__no_files_wanted__$", force=True, quiet=True)
     logs = [f for f in os.listdir(f"{OUT}/output") if f.endswith(".log")]
     text = log_text(open(f"{OUT}/output/{logs[0]}", encoding="utf-8").read()) if logs else ""
     open(f"{OUT}/log.txt", "w", encoding="utf-8").write(text)
