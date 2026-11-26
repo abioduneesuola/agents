@@ -4,7 +4,7 @@ everything the real shard run needs BEFORE the model is loaded:
   - the datasets attached as inputs are mounted and found by the script,
   - the script runs with NO Kaggle key (the situation of an API-started run),
   - manifests, clip counts and the previous shard's saved state are read and checked,
-  - the disk space is large enough.
+  - there is enough disk space in /tmp/work for the downloads.
 It loads no model, trains nothing and pushes nothing.
 
 What it does:
@@ -255,7 +255,10 @@ try:
         record("resumed from the previous shard", "PASS" if re.search(r"resuming from: previous shard", text) else "FAIL", "found" if re.search(r"resuming from: previous shard", text) else "not found")
         for mm in re.finditer(r"disk (\S+): (\d+) GB free of (\d+) GB", text):
             free = int(mm.group(2))
-            record(f"disk {mm.group(1)}", "PASS" if free >= 30 else "FAIL", f"{free} GB free of {mm.group(3)} GB (need at least 30 GB free)")
+            if mm.group(1) == "/tmp/work":
+                record("disk /tmp/work (downloads go here)", "PASS" if free >= 30 else "FAIL", f"{free} GB free of {mm.group(3)} GB (need at least 30 GB free)")
+            else:
+                record(f"disk {mm.group(1)} (only the saved results go here)", "INFO", f"{free} GB free of {mm.group(3)} GB")
         record("data checks finished", "PASS" if re.search(r"DATA CHECKS DONE", text) else "FAIL", "found" if re.search(r"DATA CHECKS DONE", text) else "not found")
         tb = "Traceback (most recent call last)" in text
         record("no Traceback in the log", "FAIL" if tb else "PASS", "found" if tb else "none")
