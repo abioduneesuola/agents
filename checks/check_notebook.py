@@ -6,7 +6,7 @@ Pulls the SAVED version of the notebook from Kaggle and verifies, line by line:
   - nemo is installed BEFORE torchao (otherwise nemo downgrades torchao and training fails)
   - the training script cell has exactly one SHARD_NUMBER line, one SMOKE_TEST line, one OVERWRITE line
   - SMOKE_TEST = False and OVERWRITE = False
-  - the script is identical (apart from the SHARD_NUMBER value) to version 2 of the training script (notebook/train_shard.py)
+  - the script is identical (apart from the SHARD_NUMBER value) to version 3 of the training script (notebook/train_shard.py)
 Secrets are read from the environment and never printed.
 """
 import os, sys, re, json, time, hashlib
@@ -16,8 +16,8 @@ os.makedirs(OUT, exist_ok=True)
 KAGGLE_USER = "abioduneesuola"
 NOTEBOOK = f"{KAGGLE_USER}/robust"
 # sha256 of the pasted training script after normalising: the SHARD_NUMBER value replaced by N, trailing spaces and blank end lines removed
-EXPECTED_SCRIPT_SHA256 = "1b225eb2094d75a21dc9232217927a4064e1cbc116ecd49fc12daf888df2db8f"
-EXPECTED_SCRIPT_LINES = 453
+EXPECTED_SCRIPT_SHA256 = "eccfe876f6d05fbf1c93dcbc6380537c0e580948205c4bbe837bb6b228957136"
+EXPECTED_SCRIPT_LINES = 455
 
 report = {"checks": []}
 def record(name, status, detail):
