@@ -1,0 +1,11 @@
+{
+  "phase": "running",
+  "shard": 2,
+  "smoke": true,
+  "target_ref": "abioduneesuola/canary-yo-pipeline-test",
+  "restored": true,
+  "prev_global_step": 750,
+  "started_utc": "2026-11-27T17:53:32Z",
+  "run_ref": "abioduneesuola/robust/38",
+  "updated_utc": "2026-11-27T17:58:18Z"
+}
