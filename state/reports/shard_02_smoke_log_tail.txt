@@ -1,0 +1,52 @@
+predicted:Ìjọ tí ó ń gbó ẹjọ tí ó ní ṣe pẹ̀lú àwọn ọmọdé ní à ⁇ pè ni kò ti dìlé.\n"}
+,{"stream_name":"stdout","time":486.197063264,"data":"[NeMo I 2026-11-27 18:06:10 wer:318] \n"}
+,{"stream_name":"stdout","time":486.197101772,"data":"    \n"}
+,{"stream_name":"stdout","time":486.198003479,"data":"[NeMo I 2026-11-27 18:06:10 wer:319] WER reference:Mo fẹ́ láti kọ́ṣẹ́ lọ́wọ́ àwọn tó ń hun ẹni.\n"}
+,{"stream_name":"stdout","time":486.198847053,"data":"[NeMo I 2026-11-27 18:06:10 wer:320] WER predicted:Mo fẹ́ láti kọṣẹ lọ́wọ́ àwọn tó ń mú ẹni.\n"}
+,{"stream_name":"stdout","time":489.503153297,"data":"[NeMo I 2026-11-27 18:06:14 wer:318] \n"}
+,{"stream_name":"stdout","time":489.503207892,"data":"    \n"}
+,{"stream_name":"stdout","time":489.504383514,"data":"[NeMo I 2026-11-27 18:06:14 wer:319] WER reference:Àwọn ìjọ máa kọ orin ìyìn sí Ọlọ́run\n"}
+,{"stream_name":"stdout","time":489.505426673,"data":"[NeMo I 2026-11-27 18:06:14 wer:320] WER predicted:Àwọn ìjọba kò rí yẹn sí ọlọ́rùn.\n"}
+,{"stream_name":"stdout","time":493.075623697,"data":"[NeMo I 2026-11-27 18:06:17 wer:318] \n"}
+,{"stream_name":"stdout","time":493.075657166,"data":"    \n"}
+,{"stream_name":"stdout","time":493.076785279,"data":"[NeMo I 2026-11-27 18:06:17 wer:319] WER reference:Mo máa n jupajusẹ̀ nínú omí ilúwẹ láràárọ̀.\n"}
+,{"stream_name":"stdout","time":493.077838392,"data":"[NeMo I 2026-11-27 18:06:17 wer:320] WER predicted:Mo máa jẹ pàtùsẹ nínú mi lówẹ lára rọ.\n"}
+,{"stream_name":"stdout","time":498.390579486,"data":"[NeMo I 2026-11-27 18:06:23 wer:318] \n"}
+,{"stream_name":"stdout","time":498.390610695,"data":"    \n"}
+,{"stream_name":"stdout","time":498.391615821,"data":"[NeMo I 2026-11-27 18:06:23 wer:319] WER reference:Mò ń lọ sí pharmacy tomorrow morning.\n"}
+,{"stream_name":"stdout","time":498.392719146,"data":"[NeMo I 2026-11-27 18:06:23 wer:320] WER predicted:Mo ń lọ sí Famasi tomorrow morning.\n"}
+,{"stream_name":"stdout","time":503.084227463,"data":"[NeMo I 2026-11-27 18:06:27 wer:318] \n"}
+,{"stream_name":"stdout","time":503.084263441,"data":"    \n"}
+,{"stream_name":"stdout","time":503.085129181,"data":"[NeMo I 2026-11-27 18:06:27 wer:319] WER reference:Awòn àpániyán wá ni èwòn\n"}
+,{"stream_name":"stdout","time":503.08587257,"data":"[NeMo I 2026-11-27 18:06:27 wer:320] WER predicted:Ayọ wà pànìọ́ra ni wọn.\n"}
+,{"stream_name":"stdout","time":507.038749572,"data":"[NeMo I 2026-11-27 18:06:31 wer:318] \n"}
+,{"stream_name":"stdout","time":507.038801046,"data":"    \n"}
+,{"stream_name":"stdout","time":507.039688463,"data":"[NeMo I 2026-11-27 18:06:31 wer:319] WER reference:Mo sọ fun kí ó fi àtẹ̀jíṣẹ́ ránṣẹ́ sí mi lórí Messenger.\n"}
+,{"stream_name":"stdout","time":507.040867133,"data":"[NeMo I 2026-11-27 18:06:31 wer:320] WER predicted:Mo sọ fún kí ó fi àtẹ̀jì ṣe ẹran ṣẹsìn mi lórí bẹ́sìn jẹ.\n"}
+,{"stream_name":"stdout","time":511.5207711,"data":"[NeMo I 2026-11-27 18:06:36 wer:318] \n"}
+,{"stream_name":"stdout","time":511.520832358,"data":"    \n"}
+,{"stream_name":"stdout","time":511.522013517,"data":"[NeMo I 2026-11-27 18:06:36 wer:319] WER reference:ṣe mọ lẹ ní idile olókó púpọ?\n"}
+,{"stream_name":"stdout","time":511.523048188,"data":"[NeMo I 2026-11-27 18:06:36 wer:320] WER predicted:Ṣé ọmọlẹyìn ìdílé alákàkábà?\n"}
+,{"stream_name":"stdout","time":515.531758783,"data":"[NeMo I 2026-11-27 18:06:40 wer:318] \n"}
+,{"stream_name":"stdout","time":515.531801853,"data":"    \n"}
+,{"stream_name":"stdout","time":515.532640616,"data":"[NeMo I 2026-11-27 18:06:40 wer:319] WER reference:Aláàdúra churches bẹ̀rẹ̀ ní ọdún 1918 during influenza outbreak.\n"}
+,{"stream_name":"stdout","time":515.53345524,"data":"[NeMo I 2026-11-27 18:06:40 wer:320] WER predicted:Highland Dry Church is spread in ọjọ 1980 joined influenza outbreak.\n"}
+,{"stream_name":"stdout","time":518.717119296,"data":"[NeMo I 2026-11-27 18:06:43 wer:318] \n"}
+,{"stream_name":"stdout","time":518.717153939,"data":"    \n"}
+,{"stream_name":"stdout","time":518.718020711,"data":"[NeMo I 2026-11-27 18:06:43 wer:319] WER reference:Ilé ẹjọ́ ní àsẹ̀ láti ya àwọn ènìyàn méjì nínú ìgbéyàwó.\n"}
+,{"stream_name":"stdout","time":518.718898221,"data":"[NeMo I 2026-11-27 18:06:43 wer:320] WER predicted:Ilé-ẹjọ́ ni a ṣẹ láti ya àwọn ènìyàn méjì nínú ìgbéyàwó.\n"}
+,{"stream_name":"stdout","time":520.481455651,"data":"[validation] {'val_wer': 0.674872636795044, 'val_loss': 0.8650875687599182, 'val_bleu': 0.18127037584781647}\n"}
+,{"stream_name":"stdout","time":522.392617045,"data":"[smoke test] save/restore round-trip of encoder layers 28-31 and head: PASS\n"}
+,{"stream_name":"stdout","time":522.392645871,"data":"\n"}
+,{"stream_name":"stdout","time":522.392651516,"data":"WER history so far: [(1, 1.2287), (2, 0.6749)]\n"}
+,{"stream_name":"stdout","time":522.392656473,"data":"\n"}
+,{"stream_name":"stdout","time":522.392660565,"data":"SMOKE TEST DONE. Nothing was pushed. If the numbers above look sane, set SMOKE_TEST = False and run shard 1.\n"}
+,{"stream_name":"stderr","time":528.685777826,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":528.6858207,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":528.849758424,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":528.849799704,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":529.73244252,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":529.845325594,"data":"[NbConvertApp] Writing 113784 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":532.736246635,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":533.396507331,"data":"[NbConvertApp] Writing 466642 bytes to __results__.html\n"}
+]

@@ -1,0 +1,19 @@
+[
+  {
+    "shard": 2,
+    "smoke": true,
+    "run_ref": "abioduneesuola/robust/38",
+    "started_utc": "2026-11-27T17:53:32Z",
+    "published_utc": "2026-11-27T18:23:55Z",
+    "target": "abioduneesuola/canary-yo-pipeline-test",
+    "result": {
+      "train_clips": 11883,
+      "steps": 20,
+      "val_wer": 0.674872636795044,
+      "val_loss": 0.8650875687599182,
+      "val_bleu": 0.18127037584781647,
+      "train_minutes": 3.2,
+      "global_step": 770
+    }
+  }
+]
