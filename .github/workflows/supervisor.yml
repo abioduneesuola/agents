@@ -1,6 +1,8 @@
 name: supervisor
 
 on:
+  schedule:
+    - cron: "7,37 * * * *"      # every 30 minutes: a tick (does nothing unless a run is waiting)
   workflow_dispatch:
     inputs:
       mode:
@@ -36,9 +38,9 @@ jobs:
         run: pip install "kaggle==2.2.5" "six"
       - name: Run the shard controller
         env:
-          CTL_MODE: ${{ inputs.mode }}
-          SHARD: ${{ inputs.shard }}
-          SMOKE: ${{ inputs.smoke }}
+          CTL_MODE: ${{ inputs.mode || 'tick' }}
+          SHARD: ${{ inputs.shard || '0' }}
+          SMOKE: ${{ inputs.smoke || 'false' }}
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
         run: python agent/shard_ctl.py
       - name: Save the state back to the repo
@@ -51,7 +53,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "state unchanged"
           else
-            git commit -m "supervisor state (${{ inputs.mode }})"
+            git commit -m "supervisor state (${{ inputs.mode || 'tick' }})"
             git pull --rebase
             git push
           fi
