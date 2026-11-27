@@ -4,7 +4,7 @@ Uses the saved results of the smoke run (version 36 of abioduneesuola/robust) as
 (folder upload, subfolders zipped, licence "other", private):
   1. Refuses to start if the test dataset already exists (so it can never version a dataset it did not create).
   2. Downloads the run output, builds the upload folder = the contents of canary-yo-shard-02/ (no robust.log).
-  3. Creates the test dataset, waits until Kaggle says "ready", then compares EVERY remote file name and size with the local file.
+  3. Creates the test dataset, waits until Kaggle says "ready" for the expected version number, then compares EVERY remote file name and size with the local file.
   4. Publishes a second version (state.json changed on purpose) and checks: version number 2, state.json changed, every other file unchanged.
   5. Deletes the test dataset and checks that it is gone. (If the delete is refused, the script says so: you then delete it on the Kaggle website.)
 """
@@ -85,17 +85,18 @@ def dataset_exists(ref):
     except Exception:
         return False
 
-def wait_ready(ref):
+def wait_ready(ref, version):
+    """waits until Kaggle reports status ready AND the current version number is the expected one (the status alone can still describe the old version)"""
     t0, last = time.time(), None
     while time.time() - t0 < READY_MAX_SECONDS:
         try:
-            last = api.dataset_status(ref)
+            last = json.loads(api.dataset_status(ref, format="json"))
         except Exception as ex:
             last = f"{type(ex).__name__}: {str(ex)[:120]}"
-        if str(last).lower() == "ready":
-            return True, f"ready after {time.time()-t0:.0f} s"
+        if isinstance(last, dict) and str(last.get("status")).lower() == "ready" and last.get("current_version_number") == version:
+            return True, f"ready, version {version}, after {time.time()-t0:.0f} s"
         time.sleep(POLL_SECONDS)
-    return False, f"not ready after {READY_MAX_SECONDS//60} min; last status: {last}"
+    return False, f"version {version} not ready after {READY_MAX_SECONDS//60} min; last answer: {last}"
 
 def compare(tag, expect, remote):
     only_local = sorted(set(expect) - set(remote))
@@ -140,7 +141,7 @@ try:
     if err:
         raise Stop()
     created = True
-    ok, msg = wait_ready(TEST_REF)
+    ok, msg = wait_ready(TEST_REF, 1)
     record("dataset status is ready (version 1)", "PASS" if ok else "FAIL", msg)
     if not ok:
         raise Stop()
@@ -164,7 +165,7 @@ try:
     record("second version published", "FAIL" if err else "PASS", f"error: {err}" if err else f"in {time.time()-t0:.0f} s")
     if err:
         raise Stop()
-    ok, msg = wait_ready(TEST_REF)
+    ok, msg = wait_ready(TEST_REF, 2)
     record("dataset status is ready (version 2)", "PASS" if ok else "FAIL", msg)
     if not ok:
         raise Stop()
