@@ -57,6 +57,11 @@ jobs:
             git pull --rebase
             git push
           fi
+      - name: Publish the report data (public report repo)
+        if: always()
+        env:
+          REPORT_TOKEN: ${{ secrets.REPORT_TOKEN }}
+        run: python agent/publish_report.py
       - name: Save the evidence
         if: always()
         uses: actions/upload-artifact@v4
