@@ -1,22 +1,28 @@
 name: supervisor
 
 on:
-  schedule:
-    - cron: "7,37 * * * *"      # every 30 minutes: a tick (does nothing unless a run is waiting)
   workflow_dispatch:
     inputs:
       mode:
-        description: "preflight (read only), start (starts a run) or tick (moves the run forward)"
+        description: "loop (trains shard after shard), preflight (read only), start (one shard) or tick (check one run)"
         required: true
-        default: "preflight"
+        default: "loop"
       shard:
-        description: "Shard number 1-65 (preflight and start only)"
+        description: "Shard number 1-65 (preflight and start only; ignored by loop)"
         required: false
-        default: "2"
+        default: "0"
       smoke:
-        description: "true = 20-step smoke test, published to a throw-away dataset that is deleted again"
+        description: "true = 20-step smoke test published to a throw-away dataset (preflight and start only)"
         required: true
-        default: "true"
+        default: "false"
+      last_shard:
+        description: "loop only: stop after this shard is published"
+        required: false
+        default: "65"
+      budget_min:
+        description: "loop only: minutes of this job's time to use before handing over to a fresh job (leave 330)"
+        required: false
+        default: "330"
 
 concurrency:
   group: supervisor
@@ -24,11 +30,12 @@ concurrency:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   supervisor:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -36,13 +43,23 @@ jobs:
           python-version: "3.11"
       - name: Install the Kaggle library (pinned)
         run: pip install "kaggle==2.2.5" "six"
-      - name: Run the shard controller
+      - name: Run the shard controller (one step)
+        if: inputs.mode != 'loop'
         env:
-          CTL_MODE: ${{ inputs.mode || 'tick' }}
-          SHARD: ${{ inputs.shard || '0' }}
-          SMOKE: ${{ inputs.smoke || 'false' }}
+          CTL_MODE: ${{ inputs.mode }}
+          SHARD: ${{ inputs.shard }}
+          SMOKE: ${{ inputs.smoke }}
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
         run: python agent/shard_ctl.py
+      - name: Run the loop (shard after shard)
+        if: inputs.mode == 'loop'
+        env:
+          LOOP_LAST_SHARD: ${{ inputs.last_shard }}
+          LOOP_BUDGET_MIN: ${{ inputs.budget_min }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          REPORT_TOKEN: ${{ secrets.REPORT_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python agent/loop.py
       - name: Save the state back to the repo
         if: always()
         run: |
@@ -53,7 +70,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "state unchanged"
           else
-            git commit -m "supervisor state (${{ inputs.mode || 'tick' }})"
+            git commit -m "supervisor state (${{ inputs.mode }})"
             git pull --rebase
             git push
           fi
