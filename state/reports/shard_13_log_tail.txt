@@ -1,0 +1,47 @@
+ ń pèsè ààbò àti àwọn ibi láti ṣiṣẹ́ papọ̀.\n"}
+,{"stream_name":"stdout","time":3859.500122164,"data":"[NeMo I 2026-12-01 07:51:23 wer:318] \n"}
+,{"stream_name":"stdout","time":3859.50019107,"data":"    \n"}
+,{"stream_name":"stdout","time":3859.5010198,"data":"[NeMo I 2026-12-01 07:51:23 wer:319] WER reference:Mo nífẹ̀ẹ́ chemistry àti mathematics gan-an.\n"}
+,{"stream_name":"stdout","time":3859.50183284,"data":"[NeMo I 2026-12-01 07:51:23 wer:320] WER predicted:Mo ní pé kẹ́mísẹ̀tì mathematics jù\n"}
+,{"stream_name":"stdout","time":3862.317890017,"data":"[NeMo I 2026-12-01 07:51:25 wer:318] \n"}
+,{"stream_name":"stdout","time":3862.317922078,"data":"    \n"}
+,{"stream_name":"stdout","time":3862.318775554,"data":"[NeMo I 2026-12-01 07:51:25 wer:319] WER reference:Smith dábàá pé kí CBN ní òmìnira láti ṣàkóso àwọn irinṣẹ iṣẹ.\n"}
+,{"stream_name":"stdout","time":3862.319572409,"data":"[NeMo I 2026-12-01 07:51:25 wer:320] WER predicted:Smith dàgbà pé kí CBN ní orílẹ̀-èdè alásàkóso àwọn ènìyàn ṣe iṣẹ́.\n"}
+,{"stream_name":"stdout","time":3866.031953372,"data":"[NeMo I 2026-12-01 07:51:29 wer:318] \n"}
+,{"stream_name":"stdout","time":3866.03198996,"data":"    \n"}
+,{"stream_name":"stdout","time":3866.033056778,"data":"[NeMo I 2026-12-01 07:51:29 wer:319] WER reference:Ìgbéga fihàn ìgbóyà olùdókòwò nínú iṣẹ fairmoney àti ìlànà yàtọ.\n"}
+,{"stream_name":"stdout","time":3866.033888682,"data":"[NeMo I 2026-12-01 07:51:29 wer:320] WER predicted:Ìgbéga fi hàn ìgbéyàwó dókó nínú iṣẹ́ fí ẹran àti ìlànà rẹ̀.\n"}
+,{"stream_name":"stdout","time":3870.893364963,"data":"[NeMo I 2026-12-01 07:51:34 wer:318] \n"}
+,{"stream_name":"stdout","time":3870.893402827,"data":"    \n"}
+,{"stream_name":"stdout","time":3870.894305075,"data":"[NeMo I 2026-12-01 07:51:34 wer:319] WER reference:Mo kà nípa ìwádìí èké tí ò dára àti ìwádìí èké tí kò dára.\n"}
+,{"stream_name":"stdout","time":3870.89500121,"data":"[NeMo I 2026-12-01 07:51:34 wer:320] WER predicted:Àdínpà ìwàdìkì tó dara àdínpà ìwàdìkì tó dara: Àdínpà ìwàdìkì tó dara: Àdínpà ìwàdìkì tó dara:\n"}
+,{"stream_name":"stdout","time":3875.784264667,"data":"[NeMo I 2026-12-01 07:51:39 wer:318] \n"}
+,{"stream_name":"stdout","time":3875.784303141,"data":"    \n"}
+,{"stream_name":"stdout","time":3875.78507138,"data":"[NeMo I 2026-12-01 07:51:39 wer:319] WER reference:Ìyàwó mi ti gba n ⁇ kan miin mẹsìn kò ṣètọjú èmi àtàwọn ọmọ mọ nínú ilé.\n"}
+,{"stream_name":"stdout","time":3875.785800204,"data":"[NeMo I 2026-12-01 07:51:39 wer:320] WER predicted:Ìyàwó mi ti gbà n ⁇ kan mi mẹ́sìnì kò sì tọ́jú ìyẹn àtàwọn ọmọmọ nínú ilé.\n"}
+,{"stream_name":"stdout","time":3879.359555201,"data":"[NeMo I 2026-12-01 07:51:43 wer:318] \n"}
+,{"stream_name":"stdout","time":3879.359590052,"data":"    \n"}
+,{"stream_name":"stdout","time":3879.360558694,"data":"[NeMo I 2026-12-01 07:51:43 wer:319] WER reference:Olùkọ́ kan yí àlàyé ìjọba padà ní kíláàsì, ní fífi yàtọ̀ hàn.\n"}
+,{"stream_name":"stdout","time":3879.361194892,"data":"[NeMo I 2026-12-01 07:51:43 wer:320] WER predicted:Olùkọ́ kan yìí àlàyé ìjọba padà ní kíláàsì ní fífi yàtọ̀ hàn.\n"}
+,{"stream_name":"stdout","time":3885.197562357,"data":"[NeMo I 2026-12-01 07:51:48 wer:318] \n"}
+,{"stream_name":"stdout","time":3885.197591863,"data":"    \n"}
+,{"stream_name":"stdout","time":3885.198625098,"data":"[NeMo I 2026-12-01 07:51:48 wer:319] WER reference:Ìfarapa onírúurú nínú iṣẹ onírúurú nínú iṣẹ ń pèsè àyè tó dọgba fún obìnrin.\n"}
+,{"stream_name":"stdout","time":3885.199535321,"data":"[NeMo I 2026-12-01 07:51:48 wer:320] WER predicted:Lọ jọjọ jọjọ jọjọ jọjọ jọjọ jọjọ jọjọjọ jọjọ jọjọ jọjọ jọjọjọ jọjọ jọjọjọ jọjọ jọjọ jọjọ jọjọ jọjọ jọjọ jọjọ jọjọ jọjọ jọjọ jọjọjọ jọjọjọ jọjọ jọjọ jọjọjọ jọjọjọjọjọj\n"}
+,{"stream_name":"stdout","time":3890.447874282,"data":"[NeMo I 2026-12-01 07:51:54 wer:318] \n"}
+,{"stream_name":"stdout","time":3890.447911189,"data":"    \n"}
+,{"stream_name":"stdout","time":3890.448767011,"data":"[NeMo I 2026-12-01 07:51:54 wer:319] WER reference:Ṣe mo lè fi ọsàn wẹ́wẹ́ sínú àgbo jẹ̀dí?\n"}
+,{"stream_name":"stdout","time":3890.449689828,"data":"[NeMo I 2026-12-01 07:51:54 wer:320] WER predicted:Ṣé ìmọ̀lé fi aṣọ bàbá sí lágbòjẹ́dì?\n"}
+,{"stream_name":"stdout","time":3891.408194497,"data":"[validation] {'val_wer': 0.6856867671012878, 'val_loss': 0.8180092573165894, 'val_bleu': 0.22326874732971191}\n"}
+,{"stream_name":"stdout","time":3892.847128352,"data":"\n"}
+,{"stream_name":"stdout","time":3892.847169226,"data":"WER history so far: [(1, 1.2287), (2, 0.7992), (3, 0.7144), (4, 0.6211), (5, 1.2053), (6, 0.7471), (7, 0.6609), (8, 0.6947), (9, 0.6587), (10, 0.7317), (11, 0.5659), (12, 0.8521), (13, 0.6857)]\n"}
+,{"stream_name":"stdout","time":3892.84717711,"data":"\n"}
+,{"stream_name":"stdout","time":3892.847180585,"data":"RESULTS SAVED AS RUN OUTPUT in /kaggle/working/canary-yo-shard-13. NOT pushed to Kaggle (no Kaggle key): the agent publishes them as abioduneesuola/canary-yo-shard-13.\n"}
+,{"stream_name":"stderr","time":3899.841218019,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3899.841241793,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3900.007020248,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3900.007048508,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3900.878124676,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":3901.241211704,"data":"[NbConvertApp] Writing 297459 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":3903.838119923,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3904.475086873,"data":"[NbConvertApp] Writing 623686 bytes to __results__.html\n"}
+]
