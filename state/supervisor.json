@@ -1,11 +1,11 @@
 {
-  "phase": "queued",
+  "phase": "running",
   "shard": 56,
   "smoke": false,
   "target_ref": "abioduneesuola/canary-yo-shard-56",
-  "restored": false,
+  "restored": true,
   "prev_global_step": 41057,
   "started_utc": "2026-12-08T18:52:14Z",
   "run_ref": "abioduneesuola/robust/205",
-  "updated_utc": "2026-12-08T19:32:29Z"
+  "updated_utc": "2026-12-08T21:51:42Z"
 }
