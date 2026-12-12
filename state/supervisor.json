@@ -1,21 +1,11 @@
 {
-  "phase": "published",
-  "shard": 64,
+  "phase": "running",
+  "shard": 65,
   "smoke": false,
-  "target_ref": "abioduneesuola/canary-yo-shard-64",
+  "target_ref": "abioduneesuola/canary-yo-shard-65",
   "restored": true,
-  "prev_global_step": 47035,
-  "started_utc": "2026-12-12T07:55:06Z",
-  "run_ref": "abioduneesuola/robust/293",
-  "updated_utc": "2026-12-12T14:01:53Z",
-  "published_utc": "2026-12-12T14:01:53Z",
-  "result": {
-    "train_clips": 11946,
-    "steps": 747,
-    "val_wer": 0.4839130938053131,
-    "val_loss": 0.563047468662262,
-    "val_bleu": 0.2798309624195099,
-    "train_minutes": 33.9,
-    "global_step": 47782
-  }
+  "prev_global_step": 47782,
+  "started_utc": "2026-12-12T14:01:58Z",
+  "run_ref": "abioduneesuola/robust/295",
+  "updated_utc": "2026-12-12T14:02:42Z"
 }
