@@ -1,0 +1,52 @@
+[NeMo I 2026-12-29 19:28:25 wer:321] WER predicted:Mo fẹ́ láti kọ́ṣẹ́ lọ́wọ́ àwọn tó ń mọ ẹni.\n"}
+,{"stream_name":"stdout","time":513.28539208,"data":"[NeMo I 2026-12-29 19:28:30 wer:319] \n"}
+,{"stream_name":"stdout","time":513.285452718,"data":"    \n"}
+,{"stream_name":"stdout","time":513.286446205,"data":"[NeMo I 2026-12-29 19:28:30 wer:320] WER reference:Àwọn ìjọ máa kọ orin ìyìn sí Ọlọ́run\n"}
+,{"stream_name":"stdout","time":513.287455977,"data":"[NeMo I 2026-12-29 19:28:30 wer:321] WER predicted:Àwọn ìjọ máa kọrin yẹn sí Ọlọ́run.\n"}
+,{"stream_name":"stdout","time":515.940287117,"data":"[NeMo I 2026-12-29 19:28:33 wer:319] \n"}
+,{"stream_name":"stdout","time":515.940326556,"data":"    \n"}
+,{"stream_name":"stdout","time":515.941247661,"data":"[NeMo I 2026-12-29 19:28:33 wer:320] WER reference:Mo máa n jupajusẹ̀ nínú omí ilúwẹ láràárọ̀.\n"}
+,{"stream_name":"stdout","time":515.942106145,"data":"[NeMo I 2026-12-29 19:28:33 wer:321] WER predicted:Mo máa ń ju pàjúṣe nínú ohun èlò rẹ̀ lára àárọ̀.\n"}
+,{"stream_name":"stdout","time":520.057307284,"data":"[NeMo I 2026-12-29 19:28:37 wer:319] \n"}
+,{"stream_name":"stdout","time":520.057338515,"data":"    \n"}
+,{"stream_name":"stdout","time":520.057896326,"data":"[NeMo I 2026-12-29 19:28:37 wer:320] WER reference:Mò ń lọ sí pharmacy tomorrow morning.\n"}
+,{"stream_name":"stdout","time":520.05874032,"data":"[NeMo I 2026-12-29 19:28:37 wer:321] WER predicted:Mò ń lọ sí fámásì tomorrow morning.\n"}
+,{"stream_name":"stdout","time":524.084072944,"data":"[NeMo I 2026-12-29 19:28:41 wer:319] \n"}
+,{"stream_name":"stdout","time":524.084112678,"data":"    \n"}
+,{"stream_name":"stdout","time":524.085166773,"data":"[NeMo I 2026-12-29 19:28:41 wer:320] WER reference:Awòn àpániyán wá ni èwòn\n"}
+,{"stream_name":"stdout","time":524.086196228,"data":"[NeMo I 2026-12-29 19:28:41 wer:321] WER predicted:Àwọn ọkùnrin wà ní ẹ̀wọ̀n\n"}
+,{"stream_name":"stdout","time":525.12307229,"data":"  validation batch 26: running WER 0.5536 (111s)\n"}
+,{"stream_name":"stdout","time":527.633194779,"data":"[NeMo I 2026-12-29 19:28:45 wer:319] \n"}
+,{"stream_name":"stdout","time":527.633230118,"data":"    \n"}
+,{"stream_name":"stdout","time":527.634588813,"data":"[NeMo I 2026-12-29 19:28:45 wer:320] WER reference:Mo sọ fun kí ó fi àtẹ̀jíṣẹ́ ránṣẹ́ sí mi lórí Messenger.\n"}
+,{"stream_name":"stdout","time":527.635848255,"data":"[NeMo I 2026-12-29 19:28:45 wer:321] WER predicted:Mo sọ fún un kí o fi àtẹ̀jíṣẹ́ ránṣẹ́ sí mi lórí gbèsè ń jà\n"}
+,{"stream_name":"stdout","time":531.943841134,"data":"[NeMo I 2026-12-29 19:28:49 wer:319] \n"}
+,{"stream_name":"stdout","time":531.94386707,"data":"    \n"}
+,{"stream_name":"stdout","time":531.94498106,"data":"[NeMo I 2026-12-29 19:28:49 wer:320] WER reference:ṣe mọ lẹ ní idile olókó púpọ?\n"}
+,{"stream_name":"stdout","time":531.946677741,"data":"[NeMo I 2026-12-29 19:28:49 wer:321] WER predicted:Ṣé mo lè ní ìdílé ọlọ́ka pápá?\n"}
+,{"stream_name":"stdout","time":535.672641893,"data":"[NeMo I 2026-12-29 19:28:53 wer:319] \n"}
+,{"stream_name":"stdout","time":535.672674244,"data":"    \n"}
+,{"stream_name":"stdout","time":535.673757035,"data":"[NeMo I 2026-12-29 19:28:53 wer:320] WER reference:Aláàdúra churches bẹ̀rẹ̀ ní ọdún 1918 during influenza outbreak.\n"}
+,{"stream_name":"stdout","time":535.674847373,"data":"[NeMo I 2026-12-29 19:28:53 wer:321] WER predicted:Hassan Raja ti spread ní ọdún 1918, during influencer outbreak.\n"}
+,{"stream_name":"stdout","time":539.401712382,"data":"[NeMo I 2026-12-29 19:28:57 wer:319] \n"}
+,{"stream_name":"stdout","time":539.401742788,"data":"    \n"}
+,{"stream_name":"stdout","time":539.402177901,"data":"[NeMo I 2026-12-29 19:28:57 wer:320] WER reference:Ilé ẹjọ́ ní àsẹ̀ láti ya àwọn ènìyàn méjì nínú ìgbéyàwó.\n"}
+,{"stream_name":"stdout","time":539.402951208,"data":"[NeMo I 2026-12-29 19:28:57 wer:321] WER predicted:Ilé-ẹjọ́ ni aṣọ láti ya àwọn ènìyàn méjì nínú ìgbéyàwó\n"}
+,{"stream_name":"stdout","time":541.115647133,"data":"[validation] {'val_wer': 0.5460809646856158, 'val_loss': 0.6033470918734868, 'val_bleu': 0.305230812728405}\n"}
+,{"stream_name":"stdout","time":541.116883517,"data":"[step] validation finished\n"}
+,{"stream_name":"stdout","time":541.118011614,"data":"[mem after validation] RAM used 8.5/31.3 GB | gpu0 free 7.1/14.6 GB | gpu1 free 14.5/14.6 GB\n"}
+,{"stream_name":"stdout","time":541.11897228,"data":"[step] saving adapter, encoder top and head\n"}
+,{"stream_name":"stdout","time":542.017690199,"data":"[smoke test] save/restore round-trip of encoder layers 28-31 and head: PASS\n"}
+,{"stream_name":"stdout","time":542.01771288,"data":"\n"}
+,{"stream_name":"stdout","time":542.017717534,"data":"WER history so far: [(1, 0.5461)]\n"}
+,{"stream_name":"stdout","time":542.01772113,"data":"\n"}
+,{"stream_name":"stdout","time":542.017724515,"data":"SMOKE TEST DONE. Nothing was pushed. If the numbers above look sane, set SMOKE_TEST = False and run shard 1 of pass 2.\n"}
+,{"stream_name":"stderr","time":547.907550231,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":547.907602865,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":548.068709638,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":548.068737093,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":548.887851277,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":548.990428703,"data":"[NbConvertApp] Writing 108859 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":551.548450922,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":552.231855493,"data":"[NbConvertApp] Writing 493652 bytes to __results__.html\n"}
+]
