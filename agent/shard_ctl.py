@@ -4,7 +4,7 @@ SHARD CONTROLLER (the supervisor's hands). One script, three modes, chosen by th
   start     : preflight, then pushes the edited notebook (GPU, key-less), waits until the run is RUNNING, puts your original notebook back
               (saving while RUNNING does not cancel the run: verified), and writes the run into state/supervisor.json.
   tick      : looks at the run in state/supervisor.json and moves it forward: still queued/running -> nothing; finished -> downloads the output,
-              checks it, publishes the dataset canary-yo-shard-NN, checks the published files file by file, writes state/history.json.
+              checks it, publishes the dataset canary-yo-p2-shard-NN (pass 2; pass 1 was canary-yo-shard-NN), checks the published files file by file, writes state/history.json.
 Other variables: SHARD (1-65), SMOKE (true/false). SMOKE=true trains 20 steps and publishes to a throw-away dataset that is deleted again.
 State files (committed back to the repo by the workflow): state/supervisor.json, state/history.json, state/original/ (your notebook as it was before the start).
 """
@@ -14,9 +14,11 @@ KAGGLE_USER = "abioduneesuola"
 REF = f"{KAGGLE_USER}/robust"
 N_SHARDS = 65
 BASE_DATASET = f"{KAGGLE_USER}/canary-nigerian-base"
-MANIFEST_DATASET = f"{KAGGLE_USER}/yo-manifest-step05"
+MANIFEST_DATASET = f"{KAGGLE_USER}/yo-manifest-step09"          # pass 2: step 5 text with stray accent marks removed
 VAL_DATASET = f"{KAGGLE_USER}/yo-val"
-INIT_ADAPTER = f"{KAGGLE_USER}/canary-yo-epoch-25"
+TOKENIZER_DATASET = f"{KAGGLE_USER}/canary-yo-tokenizer-v2"      # pass 2: tokenizer with 17 more pieces (the notebook gets no key, so it must be attached)
+PASS1_FINAL = f"{KAGGLE_USER}/canary-yo-shard-65"               # pass 2, shard 1 starts from this
+SLUG_PREFIX = "canary-yo-p2-shard"                               # pass 2 outputs: canary-yo-p2-shard-01 ... -65
 TEST_TARGET_SLUG = "canary-yo-pipeline-test"
 COMPARE_KEYS = ("id", "title", "code_file", "language", "kernel_type", "is_private", "enable_gpu", "enable_tpu", "enable_internet",
                 "dataset_sources", "kernel_sources", "competition_sources", "model_sources", "docker_image", "machine_shape")
@@ -151,11 +153,11 @@ def fetch_state_json(api, ref, tag):
     return json.load(open(hits[0], encoding="utf-8"))
 
 def inputs_for(shard):
-    prev = INIT_ADAPTER if shard == 1 else f"{KAGGLE_USER}/canary-yo-shard-{shard - 1:02d}"
-    return [BASE_DATASET, MANIFEST_DATASET, VAL_DATASET, f"{KAGGLE_USER}/yo-audio-shard-{shard:02d}", prev], prev
+    prev = PASS1_FINAL if shard == 1 else f"{KAGGLE_USER}/{SLUG_PREFIX}-{shard - 1:02d}"
+    return [BASE_DATASET, TOKENIZER_DATASET, MANIFEST_DATASET, VAL_DATASET, f"{KAGGLE_USER}/yo-audio-shard-{shard:02d}", prev], prev
 
 def target_slug(shard, smoke):
-    return TEST_TARGET_SLUG if smoke else f"canary-yo-shard-{shard:02d}"
+    return TEST_TARGET_SLUG if smoke else f"{SLUG_PREFIX}-{shard:02d}"
 
 # ── notebook restore ──────────────────────────────────────────
 def verify_original(api, tag):
@@ -230,12 +232,13 @@ def prepare(api, shard, smoke):
     if missing:
         raise Stop()
     prev_state = {}
-    if shard > 1:
-        prev_state = fetch_state_json(api, prev, "prev")
-        ok = prev_state.get("last_shard") == shard - 1
-        record(f"previous shard state.json says last_shard {shard - 1}", "PASS" if ok else "FAIL", {"last_shard": prev_state.get("last_shard"), "global_step": prev_state.get("global_step")})
-        if not ok:
-            raise Stop()
+    expect_prev = 65 if shard == 1 else shard - 1                    # pass 2: shard 1 starts from the final pass-1 shard (65)
+    prev_state = fetch_state_json(api, prev, "prev")
+    ok = prev_state.get("last_shard") == expect_prev and (prev_state.get("pass") == 2) == (shard > 1)
+    record(f"previous state.json says last_shard {expect_prev}" + (" (pass 2)" if shard > 1 else " (pass 1)"), "PASS" if ok else "FAIL",
+           {"last_shard": prev_state.get("last_shard"), "pass": prev_state.get("pass"), "global_step": prev_state.get("global_step")})
+    if not ok:
+        raise Stop()
 
     # original notebook + edits
     folder = f"{WORK}/original"
@@ -333,15 +336,15 @@ def save_failure_log(api, st):
         logs = [os.path.join(dp, f) for dp, _, fs in os.walk(d) for f in fs if f.endswith(".log")]
         if logs:
             txt = open(logs[0], encoding="utf-8", errors="replace").read()
-            os.makedirs(f"{STATE_DIR}/reports", exist_ok=True)
-            open(f"{STATE_DIR}/reports/shard_{st['shard']:02d}_failed_tail.txt", "w", encoding="utf-8").write(txt[-6000:])
-            record("failure log tail saved", "INFO", f"{STATE_DIR}/reports/shard_{st['shard']:02d}_failed_tail.txt")
+            os.makedirs(f"{STATE_DIR}/reports_p2", exist_ok=True)
+            open(f"{STATE_DIR}/reports_p2/shard_{st['shard']:02d}_failed_tail.txt", "w", encoding="utf-8").write(txt[-6000:])
+            record("failure log tail saved", "INFO", f"{STATE_DIR}/reports_p2/shard_{st['shard']:02d}_failed_tail.txt")
     except Exception as ex:
         record("failure log tail saved", "INFO", f"not possible: {type(ex).__name__}: {str(ex)[:200]}")
 
 def handle_complete(api, st):
     shard, smoke = st["shard"], st["smoke"]
-    base = f"canary-yo-shard-{shard:02d}"
+    base = f"{SLUG_PREFIX}-{shard:02d}"
     out = f"{WORK}/run_output"
     shutil.rmtree(out, ignore_errors=True); os.makedirs(out)
     api.kernels_output(st["run_ref"], path=out, force=True, quiet=True)
@@ -375,8 +378,8 @@ def handle_complete(api, st):
         txt = open(logs[0], encoding="utf-8", errors="replace").read()
         log_ok = "Traceback (most recent call last)" not in txt
         record("no Traceback in the run log", "PASS" if log_ok else "FAIL", "none" if log_ok else "found")
-        os.makedirs(f"{STATE_DIR}/reports", exist_ok=True)
-        open(f"{STATE_DIR}/reports/shard_{shard:02d}{'_smoke' if smoke else ''}_log_tail.txt", "w", encoding="utf-8").write(txt[-6000:])
+        os.makedirs(f"{STATE_DIR}/reports_p2", exist_ok=True)
+        open(f"{STATE_DIR}/reports_p2/shard_{shard:02d}{'_smoke' if smoke else ''}_log_tail.txt", "w", encoding="utf-8").write(txt[-6000:])
     else:
         record("run log found", "INFO", "no .log file in the output")
     if not log_ok:

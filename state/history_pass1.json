@@ -1,0 +1,1107 @@
+[
+  {
+    "shard": 2,
+    "smoke": true,
+    "run_ref": "abioduneesuola/robust/38",
+    "started_utc": "2026-11-27T17:53:32Z",
+    "published_utc": "2026-11-27T18:23:55Z",
+    "target": "abioduneesuola/canary-yo-pipeline-test",
+    "result": {
+      "train_clips": 11883,
+      "steps": 20,
+      "val_wer": 0.674872636795044,
+      "val_loss": 0.8650875687599182,
+      "val_bleu": 0.18127037584781647,
+      "train_minutes": 3.2,
+      "global_step": 770
+    }
+  },
+  {
+    "shard": 2,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/40",
+    "started_utc": "2026-11-27T18:29:01Z",
+    "published_utc": "2026-11-28T01:40:39Z",
+    "target": "abioduneesuola/canary-yo-shard-02",
+    "result": {
+      "train_clips": 11883,
+      "steps": 743,
+      "val_wer": 0.7991887927055359,
+      "val_loss": 0.9009525775909424,
+      "val_bleu": 0.17443573474884033,
+      "train_minutes": 31.8,
+      "global_step": 1493
+    }
+  },
+  {
+    "shard": 3,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/42",
+    "started_utc": "2026-11-30T18:04:02Z",
+    "published_utc": "2026-11-30T20:24:11Z",
+    "target": "abioduneesuola/canary-yo-shard-03",
+    "result": {
+      "train_clips": 11950,
+      "steps": 747,
+      "val_wer": 0.7143544554710388,
+      "val_loss": 0.8337124586105347,
+      "val_bleu": 0.20096023380756378,
+      "train_minutes": 30.0,
+      "global_step": 2240
+    }
+  },
+  {
+    "shard": 4,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/44",
+    "started_utc": "2026-11-30T21:09:26Z",
+    "published_utc": "2026-11-30T22:05:15Z",
+    "target": "abioduneesuola/canary-yo-shard-04",
+    "result": {
+      "train_clips": 11945,
+      "steps": 747,
+      "val_wer": 0.6211329698562622,
+      "val_loss": 0.7389662861824036,
+      "val_bleu": 0.23936836421489716,
+      "train_minutes": 30.2,
+      "global_step": 2987
+    }
+  },
+  {
+    "shard": 5,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/46",
+    "started_utc": "2026-11-30T22:05:22Z",
+    "published_utc": "2026-11-30T23:23:27Z",
+    "target": "abioduneesuola/canary-yo-shard-05",
+    "result": {
+      "train_clips": 12022,
+      "steps": 751,
+      "val_wer": 1.20527982711792,
+      "val_loss": 1.0075832605361938,
+      "val_bleu": 0.13110867142677307,
+      "train_minutes": 40.4,
+      "global_step": 3738
+    }
+  },
+  {
+    "shard": 6,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/48",
+    "started_utc": "2026-11-30T23:23:34Z",
+    "published_utc": "2026-12-01T00:27:32Z",
+    "target": "abioduneesuola/canary-yo-shard-06",
+    "result": {
+      "train_clips": 11913,
+      "steps": 745,
+      "val_wer": 0.7471469640731812,
+      "val_loss": 0.7981857657432556,
+      "val_bleu": 0.20714561641216278,
+      "train_minutes": 34.7,
+      "global_step": 4483
+    }
+  },
+  {
+    "shard": 7,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/50",
+    "started_utc": "2026-12-01T00:27:38Z",
+    "published_utc": "2026-12-01T01:31:36Z",
+    "target": "abioduneesuola/canary-yo-shard-07",
+    "result": {
+      "train_clips": 11860,
+      "steps": 741,
+      "val_wer": 0.6608689427375793,
+      "val_loss": 0.7531312108039856,
+      "val_bleu": 0.2364460527896881,
+      "train_minutes": 36.0,
+      "global_step": 5224
+    }
+  },
+  {
+    "shard": 8,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/52",
+    "started_utc": "2026-12-01T01:32:06Z",
+    "published_utc": "2026-12-01T02:35:44Z",
+    "target": "abioduneesuola/canary-yo-shard-08",
+    "result": {
+      "train_clips": 11972,
+      "steps": 748,
+      "val_wer": 0.6946926712989807,
+      "val_loss": 0.7501248121261597,
+      "val_bleu": 0.2207430899143219,
+      "train_minutes": 35.0,
+      "global_step": 5972
+    }
+  },
+  {
+    "shard": 9,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/54",
+    "started_utc": "2026-12-01T02:35:48Z",
+    "published_utc": "2026-12-01T03:33:27Z",
+    "target": "abioduneesuola/canary-yo-shard-09",
+    "result": {
+      "train_clips": 11984,
+      "steps": 749,
+      "val_wer": 0.6587377786636353,
+      "val_loss": 0.7266250848770142,
+      "val_bleu": 0.24835261702537537,
+      "train_minutes": 29.0,
+      "global_step": 6721
+    }
+  },
+  {
+    "shard": 10,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/56",
+    "started_utc": "2026-12-01T03:33:32Z",
+    "published_utc": "2026-12-01T04:37:08Z",
+    "target": "abioduneesuola/canary-yo-shard-10",
+    "result": {
+      "train_clips": 11903,
+      "steps": 744,
+      "val_wer": 0.7316787838935852,
+      "val_loss": 0.8022797703742981,
+      "val_bleu": 0.20960918068885803,
+      "train_minutes": 29.4,
+      "global_step": 7465
+    }
+  },
+  {
+    "shard": 11,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/58",
+    "started_utc": "2026-12-01T04:37:13Z",
+    "published_utc": "2026-12-01T05:42:51Z",
+    "target": "abioduneesuola/canary-yo-shard-11",
+    "result": {
+      "train_clips": 11961,
+      "steps": 748,
+      "val_wer": 0.5659287571907043,
+      "val_loss": 0.6684470176696777,
+      "val_bleu": 0.28544312715530396,
+      "train_minutes": 40.3,
+      "global_step": 8213
+    }
+  },
+  {
+    "shard": 12,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/60",
+    "started_utc": "2026-12-01T05:43:15Z",
+    "published_utc": "2026-12-01T06:46:53Z",
+    "target": "abioduneesuola/canary-yo-shard-12",
+    "result": {
+      "train_clips": 11987,
+      "steps": 749,
+      "val_wer": 0.852055549621582,
+      "val_loss": 0.8554730415344238,
+      "val_bleu": 0.19508405029773712,
+      "train_minutes": 33.9,
+      "global_step": 8962
+    }
+  },
+  {
+    "shard": 13,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/62",
+    "started_utc": "2026-12-01T06:46:58Z",
+    "published_utc": "2026-12-01T07:54:38Z",
+    "target": "abioduneesuola/canary-yo-shard-13",
+    "result": {
+      "train_clips": 11951,
+      "steps": 747,
+      "val_wer": 0.6856867671012878,
+      "val_loss": 0.8180092573165894,
+      "val_bleu": 0.22326874732971191,
+      "train_minutes": 36.0,
+      "global_step": 9709
+    }
+  },
+  {
+    "shard": 14,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/64",
+    "started_utc": "2026-12-01T07:54:43Z",
+    "published_utc": "2026-12-01T08:58:24Z",
+    "target": "abioduneesuola/canary-yo-shard-14",
+    "result": {
+      "train_clips": 12049,
+      "steps": 753,
+      "val_wer": 0.6828681230545044,
+      "val_loss": 0.781345009803772,
+      "val_bleu": 0.2377507984638214,
+      "train_minutes": 34.4,
+      "global_step": 10462
+    }
+  },
+  {
+    "shard": 15,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/66",
+    "started_utc": "2026-12-01T08:58:29Z",
+    "published_utc": "2026-12-01T11:07:52Z",
+    "target": "abioduneesuola/canary-yo-shard-15",
+    "result": {
+      "train_clips": 11998,
+      "steps": 750,
+      "val_wer": 0.8403685092926025,
+      "val_loss": 0.828658938407898,
+      "val_bleu": 0.15551461279392242,
+      "train_minutes": 32.9,
+      "global_step": 11212
+    }
+  },
+  {
+    "shard": 16,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/68",
+    "started_utc": "2026-12-01T11:08:19Z",
+    "published_utc": "2026-12-01T12:07:59Z",
+    "target": "abioduneesuola/canary-yo-shard-16",
+    "result": {
+      "train_clips": 11862,
+      "steps": 741,
+      "val_wer": 0.6781933307647705,
+      "val_loss": 0.720578134059906,
+      "val_bleu": 0.23553384840488434,
+      "train_minutes": 29.6,
+      "global_step": 11953
+    }
+  },
+  {
+    "shard": 17,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/70",
+    "started_utc": "2026-12-01T12:08:06Z",
+    "published_utc": "2026-12-01T13:05:34Z",
+    "target": "abioduneesuola/canary-yo-shard-17",
+    "result": {
+      "train_clips": 11832,
+      "steps": 740,
+      "val_wer": 0.61143958568573,
+      "val_loss": 0.714192271232605,
+      "val_bleu": 0.24817267060279846,
+      "train_minutes": 30.6,
+      "global_step": 12693
+    }
+  },
+  {
+    "shard": 18,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/72",
+    "started_utc": "2026-12-01T13:05:39Z",
+    "published_utc": "2026-12-01T16:07:10Z",
+    "target": "abioduneesuola/canary-yo-shard-18",
+    "result": {
+      "train_clips": 11932,
+      "steps": 746,
+      "val_wer": 0.7069297432899475,
+      "val_loss": 0.7613963484764099,
+      "val_bleu": 0.22341905534267426,
+      "train_minutes": 36.5,
+      "global_step": 13439
+    }
+  },
+  {
+    "shard": 19,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/74",
+    "started_utc": "2026-12-01T16:07:35Z",
+    "published_utc": "2026-12-01T19:17:16Z",
+    "target": "abioduneesuola/canary-yo-shard-19",
+    "result": {
+      "train_clips": 11875,
+      "steps": 742,
+      "val_wer": 0.6603189706802368,
+      "val_loss": 0.7457522749900818,
+      "val_bleu": 0.20956066250801086,
+      "train_minutes": 33.6,
+      "global_step": 14181
+    }
+  },
+  {
+    "shard": 20,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/76",
+    "started_utc": "2026-12-01T19:17:22Z",
+    "published_utc": "2026-12-01T20:23:04Z",
+    "target": "abioduneesuola/canary-yo-shard-20",
+    "result": {
+      "train_clips": 11990,
+      "steps": 749,
+      "val_wer": 0.7743021845817566,
+      "val_loss": 0.8559858798980713,
+      "val_bleu": 0.13887394964694977,
+      "train_minutes": 31.5,
+      "global_step": 14930
+    }
+  },
+  {
+    "shard": 21,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/78",
+    "started_utc": "2026-12-01T20:23:30Z",
+    "published_utc": "2026-12-01T21:34:59Z",
+    "target": "abioduneesuola/canary-yo-shard-21",
+    "result": {
+      "train_clips": 11930,
+      "steps": 746,
+      "val_wer": 0.5301113724708557,
+      "val_loss": 0.6283444166183472,
+      "val_bleu": 0.26766109466552734,
+      "train_minutes": 42.1,
+      "global_step": 15676
+    }
+  },
+  {
+    "shard": 22,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/80",
+    "started_utc": "2026-12-01T21:35:06Z",
+    "published_utc": "2026-12-01T22:39:04Z",
+    "target": "abioduneesuola/canary-yo-shard-22",
+    "result": {
+      "train_clips": 11977,
+      "steps": 749,
+      "val_wer": 0.5187680721282959,
+      "val_loss": 0.6068241596221924,
+      "val_bleu": 0.3080202043056488,
+      "train_minutes": 37.0,
+      "global_step": 16425
+    }
+  },
+  {
+    "shard": 23,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/82",
+    "started_utc": "2026-12-01T22:39:11Z",
+    "published_utc": "2026-12-01T23:41:06Z",
+    "target": "abioduneesuola/canary-yo-shard-23",
+    "result": {
+      "train_clips": 11897,
+      "steps": 744,
+      "val_wer": 0.5314175486564636,
+      "val_loss": 0.6252155303955078,
+      "val_bleu": 0.2768377959728241,
+      "train_minutes": 35.3,
+      "global_step": 17169
+    }
+  },
+  {
+    "shard": 24,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/84",
+    "started_utc": "2026-12-01T23:41:14Z",
+    "published_utc": "2026-12-02T00:49:14Z",
+    "target": "abioduneesuola/canary-yo-shard-24",
+    "result": {
+      "train_clips": 11905,
+      "steps": 744,
+      "val_wer": 0.6277326941490173,
+      "val_loss": 0.666484534740448,
+      "val_bleu": 0.2710328996181488,
+      "train_minutes": 37.1,
+      "global_step": 17913
+    }
+  },
+  {
+    "shard": 25,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/86",
+    "started_utc": "2026-12-02T00:49:50Z",
+    "published_utc": "2026-12-02T01:45:57Z",
+    "target": "abioduneesuola/canary-yo-shard-25",
+    "result": {
+      "train_clips": 12046,
+      "steps": 753,
+      "val_wer": 0.5167743563652039,
+      "val_loss": 0.6220858693122864,
+      "val_bleu": 0.28749582171440125,
+      "train_minutes": 31.0,
+      "global_step": 18666
+    }
+  },
+  {
+    "shard": 26,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/88",
+    "started_utc": "2026-12-02T01:46:04Z",
+    "published_utc": "2026-12-02T02:48:06Z",
+    "target": "abioduneesuola/canary-yo-shard-26",
+    "result": {
+      "train_clips": 11889,
+      "steps": 743,
+      "val_wer": 0.5380173325538635,
+      "val_loss": 0.6313241720199585,
+      "val_bleu": 0.2378438413143158,
+      "train_minutes": 34.5,
+      "global_step": 19409
+    }
+  },
+  {
+    "shard": 27,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/90",
+    "started_utc": "2026-12-02T02:48:14Z",
+    "published_utc": "2026-12-02T03:52:16Z",
+    "target": "abioduneesuola/canary-yo-shard-27",
+    "result": {
+      "train_clips": 12002,
+      "steps": 750,
+      "val_wer": 0.6144644618034363,
+      "val_loss": 0.672893762588501,
+      "val_bleu": 0.20622488856315613,
+      "train_minutes": 35.5,
+      "global_step": 20159
+    }
+  },
+  {
+    "shard": 28,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/92",
+    "started_utc": "2026-12-02T03:52:23Z",
+    "published_utc": "2026-12-02T04:46:28Z",
+    "target": "abioduneesuola/canary-yo-shard-28",
+    "result": {
+      "train_clips": 11903,
+      "steps": 744,
+      "val_wer": 0.5257115364074707,
+      "val_loss": 0.610682487487793,
+      "val_bleu": 0.26023679971694946,
+      "train_minutes": 30.4,
+      "global_step": 20903
+    }
+  },
+  {
+    "shard": 29,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/94",
+    "started_utc": "2026-12-02T04:47:02Z",
+    "published_utc": "2026-12-02T05:48:33Z",
+    "target": "abioduneesuola/canary-yo-shard-29",
+    "result": {
+      "train_clips": 12000,
+      "steps": 750,
+      "val_wer": 0.6625876426696777,
+      "val_loss": 0.6917175650596619,
+      "val_bleu": 0.2122863233089447,
+      "train_minutes": 33.2,
+      "global_step": 21653
+    }
+  },
+  {
+    "shard": 30,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/153",
+    "started_utc": "2026-12-05T00:25:12Z",
+    "published_utc": "2026-12-05T01:25:09Z",
+    "target": "abioduneesuola/canary-yo-shard-30",
+    "result": {
+      "train_clips": 11996,
+      "steps": 750,
+      "val_wer": 0.5867592692375183,
+      "val_loss": 0.6409094929695129,
+      "val_bleu": 0.2347894012928009,
+      "train_minutes": 31.4,
+      "global_step": 22403
+    }
+  },
+  {
+    "shard": 31,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/155",
+    "started_utc": "2026-12-05T01:25:16Z",
+    "published_utc": "2026-12-05T02:31:21Z",
+    "target": "abioduneesuola/canary-yo-shard-31",
+    "result": {
+      "train_clips": 12006,
+      "steps": 750,
+      "val_wer": 0.7888079285621643,
+      "val_loss": 0.828392744064331,
+      "val_bleu": 0.12129773199558258,
+      "train_minutes": 29.4,
+      "global_step": 23153
+    }
+  },
+  {
+    "shard": 32,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/157",
+    "started_utc": "2026-12-05T02:31:27Z",
+    "published_utc": "2026-12-05T03:53:38Z",
+    "target": "abioduneesuola/canary-yo-shard-32",
+    "result": {
+      "train_clips": 11960,
+      "steps": 748,
+      "val_wer": 0.7991200089454651,
+      "val_loss": 0.8007270097732544,
+      "val_bleu": 0.1322222501039505,
+      "train_minutes": 30.1,
+      "global_step": 23901
+    }
+  },
+  {
+    "shard": 33,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/159",
+    "started_utc": "2026-12-05T03:53:44Z",
+    "published_utc": "2026-12-05T04:55:36Z",
+    "target": "abioduneesuola/canary-yo-shard-33",
+    "result": {
+      "train_clips": 11919,
+      "steps": 745,
+      "val_wer": 0.5897153615951538,
+      "val_loss": 0.6306697726249695,
+      "val_bleu": 0.2264028638601303,
+      "train_minutes": 34.4,
+      "global_step": 24646
+    }
+  },
+  {
+    "shard": 34,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/161",
+    "started_utc": "2026-12-05T04:55:59Z",
+    "published_utc": "2026-12-05T09:40:27Z",
+    "target": "abioduneesuola/canary-yo-shard-34",
+    "result": {
+      "train_clips": 11820,
+      "steps": 739,
+      "val_wer": 0.5136807560920715,
+      "val_loss": 0.6038649678230286,
+      "val_bleu": 0.24445579946041107,
+      "train_minutes": 31.3,
+      "global_step": 25385
+    }
+  },
+  {
+    "shard": 35,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/163",
+    "started_utc": "2026-12-05T09:40:52Z",
+    "published_utc": "2026-12-05T10:55:47Z",
+    "target": "abioduneesuola/canary-yo-shard-35",
+    "result": {
+      "train_clips": 11983,
+      "steps": 749,
+      "val_wer": 0.8767358660697937,
+      "val_loss": 0.9228265881538391,
+      "val_bleu": 0.12510262429714203,
+      "train_minutes": 36.0,
+      "global_step": 26134
+    }
+  },
+  {
+    "shard": 36,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/165",
+    "started_utc": "2026-12-05T10:55:53Z",
+    "published_utc": "2026-12-05T11:57:46Z",
+    "target": "abioduneesuola/canary-yo-shard-36",
+    "result": {
+      "train_clips": 11902,
+      "steps": 744,
+      "val_wer": 0.5356799364089966,
+      "val_loss": 0.5950987935066223,
+      "val_bleu": 0.2619877755641937,
+      "train_minutes": 35.5,
+      "global_step": 26878
+    }
+  },
+  {
+    "shard": 37,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/167",
+    "started_utc": "2026-12-05T11:57:53Z",
+    "published_utc": "2026-12-05T12:55:41Z",
+    "target": "abioduneesuola/canary-yo-shard-37",
+    "result": {
+      "train_clips": 11923,
+      "steps": 745,
+      "val_wer": 0.6702873706817627,
+      "val_loss": 0.7099310755729675,
+      "val_bleu": 0.14874431490898132,
+      "train_minutes": 29.2,
+      "global_step": 27623
+    }
+  },
+  {
+    "shard": 38,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/169",
+    "started_utc": "2026-12-05T12:55:49Z",
+    "published_utc": "2026-12-05T22:07:09Z",
+    "target": "abioduneesuola/canary-yo-shard-38",
+    "result": {
+      "train_clips": 12074,
+      "steps": 755,
+      "val_wer": 0.5778908133506775,
+      "val_loss": 0.632845401763916,
+      "val_bleu": 0.2488332986831665,
+      "train_minutes": 30.0,
+      "global_step": 28378
+    }
+  },
+  {
+    "shard": 39,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/171",
+    "started_utc": "2026-12-05T22:07:16Z",
+    "published_utc": "2026-12-06T02:12:11Z",
+    "target": "abioduneesuola/canary-yo-shard-39",
+    "result": {
+      "train_clips": 11986,
+      "steps": 749,
+      "val_wer": 0.771552324295044,
+      "val_loss": 0.8796049356460571,
+      "val_bleu": 0.14070874452590942,
+      "train_minutes": 34.0,
+      "global_step": 29127
+    }
+  },
+  {
+    "shard": 40,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/173",
+    "started_utc": "2026-12-06T02:12:38Z",
+    "published_utc": "2026-12-06T03:20:24Z",
+    "target": "abioduneesuola/canary-yo-shard-40",
+    "result": {
+      "train_clips": 11840,
+      "steps": 740,
+      "val_wer": 0.5360924005508423,
+      "val_loss": 0.6230259537696838,
+      "val_bleu": 0.2631707191467285,
+      "train_minutes": 40.7,
+      "global_step": 29867
+    }
+  },
+  {
+    "shard": 41,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/175",
+    "started_utc": "2026-12-06T03:20:29Z",
+    "published_utc": "2026-12-06T04:26:09Z",
+    "target": "abioduneesuola/canary-yo-shard-41",
+    "result": {
+      "train_clips": 11975,
+      "steps": 748,
+      "val_wer": 0.7478344440460205,
+      "val_loss": 0.7787806391716003,
+      "val_bleu": 0.1264534890651703,
+      "train_minutes": 31.2,
+      "global_step": 30615
+    }
+  },
+  {
+    "shard": 42,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/177",
+    "started_utc": "2026-12-06T04:26:15Z",
+    "published_utc": "2026-12-06T05:31:54Z",
+    "target": "abioduneesuola/canary-yo-shard-42",
+    "result": {
+      "train_clips": 11818,
+      "steps": 739,
+      "val_wer": 0.5801594853401184,
+      "val_loss": 0.6505868434906006,
+      "val_bleu": 0.22418241202831268,
+      "train_minutes": 30.9,
+      "global_step": 31354
+    }
+  },
+  {
+    "shard": 43,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/179",
+    "started_utc": "2026-12-06T05:32:00Z",
+    "published_utc": "2026-12-06T06:27:38Z",
+    "target": "abioduneesuola/canary-yo-shard-43",
+    "result": {
+      "train_clips": 11796,
+      "steps": 737,
+      "val_wer": 0.5045373439788818,
+      "val_loss": 0.5850183367729187,
+      "val_bleu": 0.25284457206726074,
+      "train_minutes": 29.3,
+      "global_step": 32091
+    }
+  },
+  {
+    "shard": 44,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/181",
+    "started_utc": "2026-12-06T06:28:09Z",
+    "published_utc": "2026-12-06T20:10:55Z",
+    "target": "abioduneesuola/canary-yo-shard-44",
+    "result": {
+      "train_clips": 11922,
+      "steps": 745,
+      "val_wer": 0.6087584495544434,
+      "val_loss": 0.6603479981422424,
+      "val_bleu": 0.22591623663902283,
+      "train_minutes": 28.0,
+      "global_step": 32836
+    }
+  },
+  {
+    "shard": 45,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/183",
+    "started_utc": "2026-12-06T20:11:02Z",
+    "published_utc": "2026-12-07T02:02:58Z",
+    "target": "abioduneesuola/canary-yo-shard-45",
+    "result": {
+      "train_clips": 12085,
+      "steps": 755,
+      "val_wer": 0.6170080900192261,
+      "val_loss": 0.6644552946090698,
+      "val_bleu": 0.21631217002868652,
+      "train_minutes": 29.5,
+      "global_step": 33591
+    }
+  },
+  {
+    "shard": 46,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/185",
+    "started_utc": "2026-12-07T02:03:10Z",
+    "published_utc": "2026-12-07T14:09:00Z",
+    "target": "abioduneesuola/canary-yo-shard-46",
+    "result": {
+      "train_clips": 11954,
+      "steps": 747,
+      "val_wer": 0.7179293036460876,
+      "val_loss": 0.7342690229415894,
+      "val_bleu": 0.18213115632534027,
+      "train_minutes": 30.1,
+      "global_step": 34338
+    }
+  },
+  {
+    "shard": 47,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/187",
+    "started_utc": "2026-12-07T14:09:33Z",
+    "published_utc": "2026-12-07T22:50:51Z",
+    "target": "abioduneesuola/canary-yo-shard-47",
+    "result": {
+      "train_clips": 11990,
+      "steps": 749,
+      "val_wer": 0.6896054148674011,
+      "val_loss": 0.7327199578285217,
+      "val_bleu": 0.161185622215271,
+      "train_minutes": 35.0,
+      "global_step": 35087
+    }
+  },
+  {
+    "shard": 48,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/189",
+    "started_utc": "2026-12-07T22:50:58Z",
+    "published_utc": "2026-12-08T00:54:44Z",
+    "target": "abioduneesuola/canary-yo-shard-48",
+    "result": {
+      "train_clips": 11922,
+      "steps": 745,
+      "val_wer": 0.5613914728164673,
+      "val_loss": 0.6205502152442932,
+      "val_bleu": 0.2543203830718994,
+      "train_minutes": 35.6,
+      "global_step": 35832
+    }
+  },
+  {
+    "shard": 49,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/191",
+    "started_utc": "2026-12-08T00:55:22Z",
+    "published_utc": "2026-12-08T02:26:58Z",
+    "target": "abioduneesuola/canary-yo-shard-49",
+    "result": {
+      "train_clips": 11909,
+      "steps": 744,
+      "val_wer": 0.6463632583618164,
+      "val_loss": 0.6831445097923279,
+      "val_bleu": 0.20206701755523682,
+      "train_minutes": 28.8,
+      "global_step": 36576
+    }
+  },
+  {
+    "shard": 50,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/193",
+    "started_utc": "2026-12-08T02:27:03Z",
+    "published_utc": "2026-12-08T04:16:11Z",
+    "target": "abioduneesuola/canary-yo-shard-50",
+    "result": {
+      "train_clips": 11966,
+      "steps": 748,
+      "val_wer": 0.5425546765327454,
+      "val_loss": 0.6089819073677063,
+      "val_bleu": 0.2229900360107422,
+      "train_minutes": 35.0,
+      "global_step": 37324
+    }
+  },
+  {
+    "shard": 51,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/195",
+    "started_utc": "2026-12-08T04:16:16Z",
+    "published_utc": "2026-12-08T05:17:46Z",
+    "target": "abioduneesuola/canary-yo-shard-51",
+    "result": {
+      "train_clips": 11978,
+      "steps": 749,
+      "val_wer": 0.4820569157600403,
+      "val_loss": 0.5812263488769531,
+      "val_bleu": 0.25937190651893616,
+      "train_minutes": 34.7,
+      "global_step": 38073
+    }
+  },
+  {
+    "shard": 52,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/197",
+    "started_utc": "2026-12-08T05:18:10Z",
+    "published_utc": "2026-12-08T06:18:07Z",
+    "target": "abioduneesuola/canary-yo-shard-52",
+    "result": {
+      "train_clips": 12000,
+      "steps": 750,
+      "val_wer": 0.6359823942184448,
+      "val_loss": 0.6818705797195435,
+      "val_bleu": 0.21523018181324005,
+      "train_minutes": 30.1,
+      "global_step": 38823
+    }
+  },
+  {
+    "shard": 53,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/199",
+    "started_utc": "2026-12-08T06:18:14Z",
+    "published_utc": "2026-12-08T07:18:07Z",
+    "target": "abioduneesuola/canary-yo-shard-53",
+    "result": {
+      "train_clips": 11822,
+      "steps": 739,
+      "val_wer": 0.5669599771499634,
+      "val_loss": 0.6180393695831299,
+      "val_bleu": 0.21280761063098907,
+      "train_minutes": 29.6,
+      "global_step": 39562
+    }
+  },
+  {
+    "shard": 54,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/201",
+    "started_utc": "2026-12-08T07:18:15Z",
+    "published_utc": "2026-12-08T08:12:02Z",
+    "target": "abioduneesuola/canary-yo-shard-54",
+    "result": {
+      "train_clips": 11982,
+      "steps": 749,
+      "val_wer": 0.47449469566345215,
+      "val_loss": 0.5683976411819458,
+      "val_bleu": 0.2737024128437042,
+      "train_minutes": 29.7,
+      "global_step": 40311
+    }
+  },
+  {
+    "shard": 55,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/203",
+    "started_utc": "2026-12-08T08:12:11Z",
+    "published_utc": "2026-12-08T18:52:06Z",
+    "target": "abioduneesuola/canary-yo-shard-55",
+    "result": {
+      "train_clips": 11931,
+      "steps": 746,
+      "val_wer": 0.5211054682731628,
+      "val_loss": 0.5791203379631042,
+      "val_bleu": 0.2726249396800995,
+      "train_minutes": 29.4,
+      "global_step": 41057
+    }
+  },
+  {
+    "shard": 56,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/205",
+    "started_utc": "2026-12-08T18:52:14Z",
+    "published_utc": "2026-12-08T22:47:39Z",
+    "target": "abioduneesuola/canary-yo-shard-56",
+    "result": {
+      "train_clips": 11949,
+      "steps": 747,
+      "val_wer": 0.4821256697177887,
+      "val_loss": 0.56954425573349,
+      "val_bleu": 0.25069668889045715,
+      "train_minutes": 30.3,
+      "global_step": 41804
+    }
+  },
+  {
+    "shard": 57,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/207",
+    "started_utc": "2026-12-08T22:47:48Z",
+    "published_utc": "2026-12-08T23:51:53Z",
+    "target": "abioduneesuola/canary-yo-shard-57",
+    "result": {
+      "train_clips": 11940,
+      "steps": 746,
+      "val_wer": 0.790182888507843,
+      "val_loss": 0.7619250416755676,
+      "val_bleu": 0.15125426650047302,
+      "train_minutes": 30.0,
+      "global_step": 42550
+    }
+  },
+  {
+    "shard": 58,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/281",
+    "started_utc": "2026-12-12T00:21:17Z",
+    "published_utc": "2026-12-12T01:18:53Z",
+    "target": "abioduneesuola/canary-yo-shard-58",
+    "result": {
+      "train_clips": 12043,
+      "steps": 753,
+      "val_wer": 0.48762544989585876,
+      "val_loss": 0.5638985633850098,
+      "val_bleu": 0.27471205592155457,
+      "train_minutes": 31.8,
+      "global_step": 43303
+    }
+  },
+  {
+    "shard": 59,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/283",
+    "started_utc": "2026-12-12T01:18:58Z",
+    "published_utc": "2026-12-12T02:16:34Z",
+    "target": "abioduneesuola/canary-yo-shard-59",
+    "result": {
+      "train_clips": 11897,
+      "steps": 744,
+      "val_wer": 0.49924376606941223,
+      "val_loss": 0.5818684697151184,
+      "val_bleu": 0.26995399594306946,
+      "train_minutes": 29.3,
+      "global_step": 44047
+    }
+  },
+  {
+    "shard": 60,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/285",
+    "started_utc": "2026-12-12T02:16:59Z",
+    "published_utc": "2026-12-12T03:13:06Z",
+    "target": "abioduneesuola/canary-yo-shard-60",
+    "result": {
+      "train_clips": 11996,
+      "steps": 750,
+      "val_wer": 0.47360098361968994,
+      "val_loss": 0.5576968193054199,
+      "val_bleu": 0.29113757610321045,
+      "train_minutes": 29.0,
+      "global_step": 44797
+    }
+  },
+  {
+    "shard": 61,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/287",
+    "started_utc": "2026-12-12T03:13:13Z",
+    "published_utc": "2026-12-12T04:19:08Z",
+    "target": "abioduneesuola/canary-yo-shard-61",
+    "result": {
+      "train_clips": 11895,
+      "steps": 743,
+      "val_wer": 0.6664375066757202,
+      "val_loss": 0.7201035022735596,
+      "val_bleu": 0.16943359375,
+      "train_minutes": 30.9,
+      "global_step": 45540
+    }
+  },
+  {
+    "shard": 62,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/289",
+    "started_utc": "2026-12-12T04:19:14Z",
+    "published_utc": "2026-12-12T06:51:05Z",
+    "target": "abioduneesuola/canary-yo-shard-62",
+    "result": {
+      "train_clips": 11987,
+      "steps": 749,
+      "val_wer": 0.6720060706138611,
+      "val_loss": 0.7168408036231995,
+      "val_bleu": 0.16867651045322418,
+      "train_minutes": 30.5,
+      "global_step": 46289
+    }
+  },
+  {
+    "shard": 63,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/291",
+    "started_utc": "2026-12-12T06:51:26Z",
+    "published_utc": "2026-12-12T07:55:01Z",
+    "target": "abioduneesuola/canary-yo-shard-63",
+    "result": {
+      "train_clips": 11931,
+      "steps": 746,
+      "val_wer": 0.8117008209228516,
+      "val_loss": 0.8143825531005859,
+      "val_bleu": 0.1412862092256546,
+      "train_minutes": 28.7,
+      "global_step": 47035
+    }
+  },
+  {
+    "shard": 64,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/293",
+    "started_utc": "2026-12-12T07:55:06Z",
+    "published_utc": "2026-12-12T14:01:53Z",
+    "target": "abioduneesuola/canary-yo-shard-64",
+    "result": {
+      "train_clips": 11946,
+      "steps": 747,
+      "val_wer": 0.4839130938053131,
+      "val_loss": 0.563047468662262,
+      "val_bleu": 0.2798309624195099,
+      "train_minutes": 33.9,
+      "global_step": 47782
+    }
+  },
+  {
+    "shard": 65,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/295",
+    "started_utc": "2026-12-12T14:01:58Z",
+    "published_utc": "2026-12-12T14:45:30Z",
+    "target": "abioduneesuola/canary-yo-shard-65",
+    "result": {
+      "train_clips": 6795,
+      "steps": 425,
+      "val_wer": 0.5038498640060425,
+      "val_loss": 0.5924393534660339,
+      "val_bleu": 0.23729074001312256,
+      "train_minutes": 16.9,
+      "global_step": 48207
+    }
+  }
+]
