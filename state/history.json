@@ -525,5 +525,22 @@
       "train_minutes": 29.3,
       "global_step": 22403
     }
+  },
+  {
+    "shard": 31,
+    "smoke": false,
+    "run_ref": "abioduneesuola/robust/405",
+    "started_utc": "2027-01-02T12:52:02Z",
+    "published_utc": "2027-01-02T17:07:55Z",
+    "target": "abioduneesuola/canary-yo-p2-shard-31",
+    "result": {
+      "train_clips": 12006,
+      "steps": 750,
+      "val_wer": 0.7317786286112078,
+      "val_loss": 0.8342392025014159,
+      "val_bleu": 0.2635741961193891,
+      "train_minutes": 34.0,
+      "global_step": 23153
+    }
   }
 ]
